@@ -1,3 +1,8 @@
+// In Next.js 16 the proxy runs as its own Node serverless function. Under
+// Turbopack, @sentry/nextjs does not auto-instrument proxy.ts, so Sentry is
+// never initialized in this isolate and metrics/logs become no-ops in prod.
+// Importing the server config here runs Sentry.init in the proxy's runtime.
+import "./sentry.server.config";
 import * as Sentry from "@sentry/nextjs";
 import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";
 
