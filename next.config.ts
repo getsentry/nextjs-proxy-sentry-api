@@ -37,8 +37,8 @@ export default withSentryConfig(nextConfig, {
 
     // Tree-shaking options for reducing bundle size
     treeshake: {
-      // Automatically tree-shake Sentry logger statements to reduce bundle size
-      removeDebugLogging: true,
+      // Keep SDK debug logging in the bundle so `debug: true` works in production too.
+      removeDebugLogging: false,
     },
   }
 });
